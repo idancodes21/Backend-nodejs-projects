@@ -54,3 +54,47 @@ fetchEvents(username)
     console.error(error.message);
     process.exit(1);
   });
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// function to format events
+function formatEvent(event) {
+  const repo = event.repo.name;
+  const { payload } = event;
+
+  switch (event.type) {
+    case "PushEvent": {
+      const branch = payload.ref.replace("refs/heads/", "");
+      return `Pushed to ${branch} in ${repo}`;
+    }
+
+    case "WatchEvent":
+      return `Starred ${repo}`;
+
+    case "ForkEvent":
+      return `Forked ${repo}`;
+
+    case "IssuesEvent":
+      return `${capitalize(payload.action)} an issue in ${repo}`;
+
+    case "IssueCommentEvent":
+      return `Commented on an issue in ${repo}`;
+
+    case "PullRequestEvent":
+      return `${capitalize(payload.action)} a pull request in ${repo}`;
+
+    case "CreateEvent":
+      if (payload.ref_type === "repository") {
+        return `Created a new repository ${repo}`;
+      }
+      return `Created ${payload.ref_type} ${payload.ref} in ${repo}`;
+
+    case "DeleteEvent":
+      return `Deleted ${payload.ref_type} ${payload.ref} in ${repo}`;
+
+    default:
+      return `${event.type} in ${repo}`;
+  }
+}

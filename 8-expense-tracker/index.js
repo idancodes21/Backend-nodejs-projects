@@ -1,0 +1,78 @@
+const fs = require("fs");
+const path = require("path");
+
+const FILE_PATH = path.join(process.cwd(), "expense.json");
+
+function fail(message) {
+  console.error("Error: " + message);
+  process.exit(1);
+}
+
+function loadExpenses() {
+  if (!fs.existsSync(FILE_PATH)) {
+    fs.writeFileSync(FILE_PATH, "[]");
+    return [];
+  }
+
+  const text = fs.readFileSync(FILE_PATH, "utf-8");
+  if (text.trim() === "") return [];
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    fail("expense.json is corrupted and could not be read.");
+  }
+}
+
+function saveExpenses(expenses) {
+  fs.writeFileSync(FILE_PATH, JSON.stringify(expenses, null, 2));
+}
+
+function getNextId(expenses) {
+  if (expenses.length === 0) return 1;
+  return Math.max(...expenses.map((expense) => expense.id)) + 1;
+}
+
+function parseId(value) {
+  const id = Number(value);
+  return Number.isInteger(id) ? id : null;
+}
+
+function now() {
+  return new Date().toISOString();
+}
+
+function findExpenseOrFail(expenses, idText) {
+  const id = parseId(idText);
+  if (id === null) fail("Please provide a valid numeric expense ID.");
+
+  const expense = expenses.find((e) => e.id === id);
+  if (!expense) fail(`No expense found with ID ${id}.`);
+
+  return expense;
+}
+
+function addExpense(description, amount) {
+  if (!description || description.trim() === "") {
+    fail('Please provide a description. Example: --description "School fees"');
+  }
+
+  const value = Number(amount);
+  if (Number.isNaN(value) || value <= 0) {
+    fail("Amount must be a number greater than 0.");
+  }
+
+  const expenses = loadExpenses();
+
+  const expense = {
+    id: getNextId(expenses),
+    description: description.trim(),
+    amount: value,
+    createdAt: now(),
+    updatedAt: now(),
+  };
+
+  expenses.push(expense);
+  saveExpenses(expenses);
+  console.log(`Expense added successfully (ID: ${expense.id})`);
+}

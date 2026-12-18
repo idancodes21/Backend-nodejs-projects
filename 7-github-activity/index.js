@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 // Read the username from the command line and validate that it exists.
 function getUsername(args) {
   const username = args[2];
@@ -30,36 +32,30 @@ async function fetchEvents(username) {
   }
 
   if (response.status === 404) {
-    throw new Error("User not found!");
+    throw new Error(`User "${username}" was not found.`);
   }
 
   if (response.status === 403 || response.status === 429) {
-   throw new Error("GitHub API rate limit reached. Please wait a while and try again.");
+    throw new Error(
+      "GitHub API rate limit reached. Please wait a while and try again.",
+    );
   }
 
   if (!response.ok) {
-   throw new Error(`GitHub API error (status ${response.status}). Try again later.`);
+    throw new Error(
+      `GitHub API error (status ${response.status}). Try again later.`,
+    );
   }
 
   return await response.json();
 }
 
-const username = getUsername(process.argv);
-
-fetchEvents(username)
-  .then((events) => {
-    console.log(events);
-  })
-  .catch((error) => {
-    console.error(error.message);
-    process.exit(1);
-  });
-
+// Make the first letter uppercase: "opened" -> "Opened".
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// function to format events
+// Turn one event object into one readable sentence.
 function formatEvent(event) {
   const repo = event.repo.name;
   const { payload } = event;
@@ -98,3 +94,32 @@ function formatEvent(event) {
       return `${event.type} in ${repo}`;
   }
 }
+
+// Print the events to the terminal.
+function displayActivity(events, username) {
+  if (events.length === 0) {
+    console.log(`No recent activity found for ${username}.`);
+    return;
+  }
+
+  console.log(`Recent activity for ${username}:\n`);
+
+  events.forEach((event) => {
+    console.log(`- ${formatEvent(event)}`);
+  });
+}
+
+// Wire everything together.
+async function main() {
+  const username = getUsername(process.argv);
+
+  try {
+    const events = await fetchEvents(username);
+    displayActivity(events, username);
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+
+main();

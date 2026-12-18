@@ -76,3 +76,28 @@ function addExpense(description, amount) {
   saveExpenses(expenses);
   console.log(`Expense added successfully (ID: ${expense.id})`);
 }
+
+function updateExpense(idText, description) {
+    if (!description || description.trim() === "") {
+        fail('Please provide a new description. Example: update 1 "New Expense"')
+    }
+
+    const expenses = loadExpenses();
+    const expense = findExpenseOrFail(expenses, idText);
+
+    expense.description = description.trim();
+    expense.updatedAt = now();
+
+    saveExpenses(expenses);
+    console.log(`Expense ${expense.id} updated successfully.`)
+}
+
+function deleteExpense(idText) {
+    const expenses = loadExpenses();
+    const expense = findExpenseOrFail(expenses, idText);
+
+    const remaining = expenses.filter((e) => e.id !== expense.id);
+
+    saveExpenses(remaining);
+    console.log(`Expense ${expense.id} deleted successfully.`);
+}

@@ -1,9 +1,16 @@
 [
   {
     "id": 1,
-    "description": "School Fees",
+    "description": "Stuffs",
     "amount": 200,
     "createdAt": "2026-12-18T23:49:21.620Z",
-    "updatedAt": "2026-12-18T23:50:05.837Z"
+    "updatedAt": "2026-12-19T00:03:40.895Z"
+  },
+  {
+    "id": 2,
+    "description": "Stuff",
+    "amount": 300,
+    "createdAt": "2026-12-19T00:01:50.425Z",
+    "updatedAt": "2026-12-19T00:01:50.435Z"
   }
 ]

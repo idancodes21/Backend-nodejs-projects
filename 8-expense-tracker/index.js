@@ -77,10 +77,15 @@ function addExpense(description, amount) {
   console.log(`Expense added successfully (ID: ${expense.id})`);
 }
 
-function updateExpense(idText, description) {
+function updateExpense(idText, description, amount) {
     if (!description || description.trim() === "") {
         fail('Please provide a new description. Example: update 1 "New Expense"')
     }
+
+      const value = Number(amount);
+      if (Number.isNaN(value) || value <= 0) {
+      fail("Amount must be a number greater than 0.");
+     }
 
     const expenses = loadExpenses();
     const expense = findExpenseOrFail(expenses, idText);
@@ -101,3 +106,5 @@ function deleteExpense(idText) {
     saveExpenses(remaining);
     console.log(`Expense ${expense.id} deleted successfully.`);
 }
+
+updateExpense(1, "Stuffs", "400")

@@ -1,16 +1,9 @@
 [
   {
     "id": 1,
-    "description": "Stuffs",
-    "amount": 200,
-    "createdAt": "2026-12-18T23:49:21.620Z",
-    "updatedAt": "2026-12-19T00:03:40.895Z"
-  },
-  {
-    "id": 2,
-    "description": "Stuff",
-    "amount": 300,
-    "createdAt": "2026-12-19T00:01:50.425Z",
-    "updatedAt": "2026-12-19T00:01:50.435Z"
+    "description": "Lunch",
+    "amount": 20,
+    "createdAt": "2026-12-20T13:52:26.693Z",
+    "updatedAt": "2026-12-20T13:52:26.709Z"
   }
 ]

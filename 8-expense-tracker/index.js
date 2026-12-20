@@ -1,6 +1,27 @@
 const fs = require("fs");
 const path = require("path");
 
+const { parseArgs } = require("util");
+
+function parseArguments(argv) {
+  try {
+    const { values, positionals } = parseArgs({
+      args: argv.slice(2),
+      options: {
+        description: { type: "string" },
+        amount: { type: "string" },
+        id: { type: "string" },
+        month: { type: "string" },
+      },
+      allowPositionals: true,
+    });
+
+    return { command: positionals[0], options: values };
+  } catch (error) {
+    fail(error.message);
+  }
+}
+
 const FILE_PATH = path.join(process.cwd(), "expense.json");
 
 function fail(message) {
@@ -107,4 +128,31 @@ function deleteExpense(idText) {
     console.log(`Expense ${expense.id} deleted successfully.`);
 }
 
-updateExpense(1, "Stuffs", "400")
+function main() {
+  const { command, options } = parseArguments(process.argv);
+
+  switch (command) {
+    case "add":
+      addExpense(options.description, options.amount);
+      break;
+
+    case "update":
+      updateExpense(options.id, options.description);
+      break;
+
+    case "delete":
+      deleteExpense(options.id);
+      break;
+
+    default:
+      fail(
+        command
+          ? `Unknown command "${command}".`
+          : "No command given. Available: add, update, delete, list, summary",
+      );
+  }
+}
+
+main();
+
+// List expense

@@ -1,9 +1,16 @@
 [
   {
     "id": 1,
-    "description": "Lunch",
-    "amount": 20,
-    "createdAt": "2026-12-20T13:52:26.693Z",
-    "updatedAt": "2026-12-20T13:52:26.709Z"
+    "description": "Brunch",
+    "amount": 25,
+    "createdAt": "2026-12-20T14:07:11.743Z",
+    "updatedAt": "2026-12-20T14:08:18.336Z"
+  },
+  {
+    "id": 2,
+    "description": "Dinner",
+    "amount": 10,
+    "createdAt": "2026-12-20T14:07:18.363Z",
+    "updatedAt": "2026-12-20T14:07:18.364Z"
   }
 ]
